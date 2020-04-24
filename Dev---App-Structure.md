@@ -24,6 +24,6 @@ import ToDo as T
 T.Start()
 ```
 3. `T.Start()` exists in `init.py` as `from .Controllers.WebServer import Start`.  
- So, now we go to `Start()` in `WebServer.py`. [go here for `Start()` function]()
+ So, now we go to `Start()` in `WebServer.py`. [go here for `Start()` function](../Dev---Web-Server#this-is-the-start-function-which-creates-an-instance-of-the-web-server-and-runs-it)
 4. The app stops:  
 When the app returns, it is finished executing in `init.py` and then the `Python CLI` resumes for any other operation the user wishes to perform.
