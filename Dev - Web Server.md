@@ -140,8 +140,8 @@ by default it is "Ignore this message!".
             #goes to MasterControl
 ```
 In `MasterControl.py`, for  
-- NewToDoDataBase - we go [here](../Dev---MasterControl.py#creates-new-database)  
-- Temp.db - we go [here](../Dev---MasterControl.py#import-database)
+- NewToDoDataBase - we go [here](Dev---MasterControl.py#creates-new-database)  
+- Temp.db - we go [here](Dev---MasterControl.py#import-database)
 
 after the functions are executed and returned, the request response is sent back to browser
 

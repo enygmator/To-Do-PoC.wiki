@@ -3,7 +3,7 @@
 > The HTML file is being shown only to inform about the Structure of the Web page
 > **The JS File is of more relative importance and has to be understood as it contains information as to how data is sent back and forth between the server and how the data is used to build the web page**
 # ToDo.html
-###This part gets JS and CSS files and sets the title
+### This part gets JS and CSS files and sets the title
 ```html
 <!DOCTYPE html>
 <html lang="en">
@@ -13,7 +13,7 @@
     <title>To-Do App</title>
 </head>
 ```
-### Tasks manipulation html
+###  Tasks manipulation html
 This part has a button which adds tasks to list using [THIS JS](#todo.js).
 It also contains buttons which [edit the list name](#editlistname) and [deletes the list](#deletelist). (Click on links for JS).
 It also contains a textbox which contains the list name.
@@ -34,7 +34,7 @@ It also contains a textbox which contains the list name.
             </div>
         </div>
 ```
-### List of LISTS
+###  List of LISTS
 This part of the UI contanins the list of LISTS and a [button](#addlist) to add another LIST
 ```html
         <div id="ListsNav">
@@ -44,14 +44,14 @@ This part of the UI contanins the list of LISTS and a [button](#addlist) to add 
                 font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 100%; text-align: center;background-color: rgb(15, 119, 179);">ADD LIST</button>
         </div>
 ```
-### This part has app controls
+###  This part has app controls
 This UI has the following buttons, which help control the app:
-a. [ShutDownServer](#shutdown-server)
-b. [DestroyToDoDBFrame](#destroy-tododbframe)
-c. [DispAbout](#about)
-d. [DispToDoDataFrame](#print-list-to-terminal)
-e. [RefreshList](#refresh-function)
-f. [ExportToDoDB](#export-tododb)
+- [ShutDownServer](#shutdown-server)
+- [DestroyToDoDBFrame](#destroy-tododbframe)
+- [DispAbout](#about)
+- [DispToDoDataFrame](#print-list-to-terminal)
+- [RefreshList](#refresh-function)
+- [ExportToDoDB](#export-tododb)
 ```html
         <div id="AppNav">
             <button id="DBButtonDiv" style="bottom: 85%;" onclick="ShutDownServer()">Shut Down Server</button>
@@ -77,7 +77,7 @@ This part shows error messsages or notifications and is mostly used for debuggin
 var UserInList = 1;
 var ToDoDataFrame;
 ```
-###Refresh page
+### Refresh page
 This function refreshes the list display ([Here](#refresh-function))
 ```js
 function PageOnLoad()
@@ -85,8 +85,8 @@ function PageOnLoad()
     RefreshList();
 }
 ```
-###Print list to terminal
-This command sends a POST request to print the list to terminal to the server ([Here](../Dev---Web-Server#list-manipulation-via-do_post))
+### Print list to terminal
+This command sends a POST request to print the list to terminal to the server ([Here](Dev---Web-Server#list-manipulation-via-do_post))
 ```js
 function DispToDoDataFrame()
 {
@@ -96,7 +96,7 @@ function DispToDoDataFrame()
     alert("Attempted to display ToDoDBFrame in Terminal");
 }
 ```
-###About
+### About
 This command alert the user about the creators of the app and its details
 ```js
 function DispAbout()
@@ -108,7 +108,7 @@ function DispAbout()
 }
 ```
 ##Refresh function
-This command gets the list data from server ([Here](../Dev---Web-Server#handles-sending-back-todo-list-for-display)) and then manipulates it to print it to the display. **Remember, the data comes in as a formatted string and has to be "string decoded" to get the relevant data.**. this function creates list items programmatically in HTML and CSS using JS and makes requests using Ajax(ignore the ajax part, since one need not know about it as, we are using only `XMLHttpRequest` part of AJAX). 
+This command gets the list data from server ([Here](Dev---Web-Server#handles-sending-back-todo-list-for-display)) and then manipulates it to print it to the display. **Remember, the data comes in as a formatted string and has to be "string decoded" to get the relevant data.**. this function creates list items programmatically in HTML and CSS using JS and makes requests using Ajax(ignore the ajax part, since one need not know about it as, we are using only `XMLHttpRequest` part of AJAX). 
 It ALSO activates the list selection changed function which displays the tasks of the list selected to the screen in the web page ([Here](#list-selection-changed))
 ```js
 function RefreshList()
@@ -147,7 +147,7 @@ function RefreshList()
     request.send();
 }
 ```
-###List selection changed
+### List selection changed
 This command displays the tasks of the list selected to the screen in the web page
 ```js
 function ListSelectionChanged(text)
@@ -173,8 +173,8 @@ function ListSelectionChanged(text)
     });
 }
 ```
-###AddNewTask
-This command sends a POST request to add new task to the current list to the server using a promptbox ([Here](../Dev---Web-Server#list-manipulation-via-do_post))
+### AddNewTask
+This command sends a POST request to add new task to the current list to the server using a promptbox ([Here](Dev---Web-Server#list-manipulation-via-do_post))
 ```js
 function AddNewTask()
 {
@@ -201,8 +201,8 @@ function AddNewTask()
     }
 }
 ```
-###AddList
-This command sends a POST request to add new list using a prompt box to get the list name, to the server ([Here](../Dev---Web-Server#list-manipulation-via-do_post))
+### AddList
+This command sends a POST request to add new list using a prompt box to get the list name, to the server ([Here](Dev---Web-Server#list-manipulation-via-do_post))
 ```js
 function AddList()
 {
@@ -229,8 +229,8 @@ function AddList()
     }
 }
 ```
-###DeleteTask
-This command sends a POST request to delete a task in the current list to the server ([Here](../Dev---Web-Server#list-manipulation-via-do_post))
+### DeleteTask
+This command sends a POST request to delete a task in the current list to the server ([Here](Dev---Web-Server#list-manipulation-via-do_post))
 ```js
 function DeleteTask(task)
 {
@@ -249,8 +249,8 @@ function DeleteTask(task)
     http.send(task.name);
 }
 ```
-###DeleteList
-This command sends a POST request to delete an entire list to the server ([Here](../Dev---Web-Server#list-manipulation-via-do_post))
+### DeleteList
+This command sends a POST request to delete an entire list to the server ([Here](Dev---Web-Server#list-manipulation-via-do_post))
 ```js
 function DeleteList()
 {
@@ -270,8 +270,8 @@ function DeleteList()
     http.send(UserInList);
 }
 ```
-###EditTask
-This command sends a POST request to add edit a task name, taking input using prompt box, to the current list to the server ([Here](../Dev---Web-Server#list-manipulation-via-do_post))
+### EditTask
+This command sends a POST request to add edit a task name, taking input using prompt box, to the current list to the server ([Here](Dev---Web-Server#list-manipulation-via-do_post))
 ```js
 function EditTask(task)
 {
@@ -295,8 +295,8 @@ function EditTask(task)
     http.send(task.name+"EDIT:"+str);
 }
 ```
-###EditListName
-This command sends a POST request to edit the name of a list (using prompt box input) to the server ([Here](../Dev---Web-Server#list-manipulation-via-do_post))
+### EditListName
+This command sends a POST request to edit the name of a list (using prompt box input) to the server ([Here](Dev---Web-Server#list-manipulation-via-do_post))
 ```js
 function EditListName()
 {
@@ -321,8 +321,8 @@ function EditListName()
     http.send(UserInList+"EDIT:"+str);
 }
 ```
-###Task done or not
-This command sends a POST request to mark a task as complete or incomplete when the user toggles its state to the current list to the server ([Here](../Dev---Web-Server#list-manipulation-via-do_post))
+### Task done or not
+This command sends a POST request to mark a task as complete or incomplete when the user toggles its state to the current list to the server ([Here](Dev---Web-Server#list-manipulation-via-do_post))
 ```js
 function TaskCheckOrUncheck(checkbox)
 {
@@ -349,8 +349,8 @@ function TaskCheckOrUncheck(checkbox)
 }
 ```
 #Other Commands
-###Export ToDoDB
-This command sends a GET request to Export ToDoDB the server ([Here](../Dev---Web-Server#this-part-handles-export-file-requests)), causing the server to make all the changes in the list to the database and then pass it back for exporting.
+### Export ToDoDB
+This command sends a GET request to Export ToDoDB the server ([Here](Dev---Web-Server#this-part-handles-export-file-requests)), causing the server to make all the changes in the list to the database and then pass it back for exporting.
 It gets the file as raw bytes, which are converted to a `blob` data type which is then given to the user to store it on his/her machine.
 ```js
 function ExportToDoDB()
@@ -387,7 +387,7 @@ function ExportToDoDB()
 }
 ```
 #Destroy ToDoDBFrame
-This command sends a POST request to destroy the database to the server ([Here](../Dev---Web-Server#list-manipulation-via-do_post)) and if that was successful it takes the user to the database creation page, or if it was not it shuts down the app.
+This command sends a POST request to destroy the database to the server ([Here](Dev---Web-Server#list-manipulation-via-do_post)) and if that was successful it takes the user to the database creation page, or if it was not it shuts down the app.
 ```js
 function DestroyToDoDBFrame()
 {
@@ -416,7 +416,7 @@ function DestroyToDoDBFrame()
 }
 ```
 #Shutdown Server
-This command sends a POST request to shut down the server ([Here](../Dev---Web-Server#list-manipulation-via-do_post))
+This command sends a POST request to shut down the server ([Here](Dev---Web-Server#list-manipulation-via-do_post))
 ```js
 function ShutDownServer()
 {

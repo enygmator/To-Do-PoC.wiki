@@ -45,7 +45,7 @@ Here, we have two buttons which on being clicked lead to the JS function being e
 #Index.js
 
 ### Imports the database
-Here we get the file from the user and sends it to the server ([HERE](../Dev---Web-Server#these-statements-handle-db-create-request)) as POST request (as an octet-stream), **_which will be an XML Http Request_**,and then acts on the string returned to determine if there was an error.
+Here we get the file from the user and sends it to the server ([HERE](Dev---Web-Server#these-statements-handle-db-create-request)) as POST request (as an octet-stream), **_which will be an XML Http Request_**,and then acts on the string returned to determine if there was an error.
 If the operation is successful it navigates to todo page ([HERE](#go-to-todo-page)).
 ```js
 function ImportToDoDB(event)
@@ -73,8 +73,8 @@ function ImportToDoDB(event)
     http.send(ToDodb);
 }
 ```
-#Create DB
-this function sends a command to the server ([HERE](../Dev---Web-Server#these-statements-handle-db-create-request)) top create a new database and works on the returned string to determine if there was an error.
+# Create DB
+this function sends a command to the server ([HERE](Dev---Web-Server#these-statements-handle-db-create-request)) top create a new database and works on the returned string to determine if there was an error.
 If the operation is successful it navigates to todo page ([HERE](#go-to-todo-page)).
 ```js
 function NewToDoDB()
@@ -91,8 +91,8 @@ function NewToDoDB()
     http.send();
 }
 ```
-#Go to Todo Page
-This function navigates to ToDo page ([HERE](../Dev---WebUI---ToDo-Page))
+# Go to Todo Page
+This function navigates to ToDo page ([HERE](Dev---WebUI---ToDo-Page))
 ```js
 function GoToTODOHTML()
 {
