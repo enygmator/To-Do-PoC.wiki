@@ -1,10 +1,22 @@
-These are import statements to import the necessary modules
+# SQLite DataBase Management (SQLiteDBMS.py)
+
+In this document ToDo Database will be referred to as TDDB
+
+[This site](https://www.tutorialspoint.com/sqlite/sqlite_python.htm) has almost all information on usage of SQLite in Python.
+
+> Download the [SQLite DataBase browser](https://github.com/sqlitebrowser/sqlitebrowser/releases/download/v3.11.0-beta3/DB.Browser.for.SQLite-3.11.0-beta3-win64.msi) to browse the todo database file. Database files are named (*.db)
+
+IMPORTANT:
+1. Every time there is a change to the values assigned to a todo, the database structure will change. So we will be using the first column of the database to check for version number of the database and open it only if it is the latest version and we must also change the TDDB default template `ToDo.db` to reflect our code.
+
+# Code Explanation
+Importing the necessary modules:
 ```python
 import sqlite3
 from pathlib import Path
 import os
 ```
-These are constants, with `sqldba` later bieng initialized as an object of class `sqldb`
+These are constants, with `sqldba` later being initialized as an object of class `sqldb`
 ```py
 CurrentDir = Path(os.path.dirname(__file__))
 sqldba = None
@@ -32,7 +44,7 @@ class sqldb:
         __tododb = None
         dbCursor = None
 ```
-#Database is read and put into python readable format
+### Database is read and put into python readable format:
 the class object is initiated along with a connection and if a table does not exist, it creates it in the database (this happens when a wrong `.db` file is imported, so that the rest of the code works to find out that it has been imported wrongly and displays an error)
 ```py
 def InitToDoDB():
@@ -43,16 +55,15 @@ def InitToDoDB():
     print("Todo table creation attempted, If not exists")
     sqldba.Commit()
 ```
-##execute DB commands
+### Execute DB commands:
 This functions is used to directly run string commands in the SQL query language using the `dbcursor` object and if the data is returned, it can be returned or else `None` is returned.
 ```py
 def ExecuteCommandOnToDoDB(command):
-    #print('~Command requested: ', str(command))
     sqldba.dbCursor.execute(command)
     sqldba.Commit()
     return sqldba.dbCursor.fetchall()
 ```
-#Close DB
+### Close DB:
 This function impletes the close connection of the DB Object.
 ```py
 def CloseToDoDB():
@@ -70,8 +81,8 @@ def CloseToDoDB():
 | 5 | carrot | 0 | 1 |
 | 6 | ToDoDB | 30 | -3 |
 
-###This is the template todo database
-1.here the first and last line contain ToDoDB with list no. representing - version number
+### This is the template todo database:
+1. here the first and last line contain ToDoDB with list no. representing - version number
 2. To signify groups, we used DONE value as 2
 3. For tasks done or not we use DONE as 1 or 0 respectively
 and list numbers represent where each list or task belongs

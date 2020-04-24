@@ -1,2 +1,0 @@
-# Internal application working documentation:
-this is the documentation for developers who wanna take this project further, and also for those who wanna modify it as per their will or debug it. The documentation is not through and is just enough for understanding the app structure, thus making technical knowledge a prerequisite for performing any of the above mentioned operations with the help of this documentation.

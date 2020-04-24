@@ -1,4 +1,5 @@
-This code here imports
+# Code Explanation - MasterControl.py
+Imports
 ```python
 from .Models import ToDoData
 import os
@@ -7,7 +8,7 @@ This boolean tells us if the database is in operation:
 ```py
 DatabaseInOperation = False
 ```
-# Import Database
+## Import Database
 This function is executed when the database is imported by the user:
 1. It also toggles the `DatabaseInOperation` variable.
 2. It writes the data into `Temp.db`
@@ -25,7 +26,7 @@ def ImportToDoData(CurrentDir,rfile,contentLength):
         else:
             return "There was an error importing the database"
 ```
-## creates new database
+## Creates new database
 This function reads the [template database](/Internal-App-DOCS/App-Structure/App-Working-Explanation/SQLiteDBMS.py#todo-database-template%3A) and then writes to `Temp.db`
 1. It also toggles the `DatabaseInOperation` variable.
 2. It then executes [This function](/Internal-App-DOCS/App-Structure/App-Working-Explanation/ToDoData.py#init-todoframe) in `ToDoData.py` 
@@ -62,7 +63,7 @@ def GetListDataAsString():
             fileContent+="DBI:"+"DBP:"+str(x[0])+"DBP:"+str(x[1])+"DBP:"+str(x[2])+"DBP:"+str(x[3])
     return fileContent
 ```
-##Add Item To List
+##  Add Item To List
 This functions takes the data which it gets as an argument and decodes it since it is in a custom formatted string and then interprets it to modify the list as required and return `True` is successful and `False` If not.
 ```py
 def AddItemToList(Data):
@@ -82,7 +83,7 @@ def AddItemToList(Data):
     except:
         return "False"
 ```
-##Delete task
+##  Delete task
 This functions takes the data which it gets as an argument and decodes it since it is in a custom formatted string and then interprets it to modify the list as required and return `True` is successful and `False` If not.
 ```py
 def DeleteItem(Data):
@@ -94,7 +95,7 @@ def DeleteItem(Data):
     except:
         return "False"
 ```
-##Edit task name
+##  Edit task name
 This functions takes the data which it gets as an argument and decodes it since it is in a custom formatted string and then interprets it to modify the list as required and return `True` is successful and `False` If not.
 ```py
 def EditItem(Data):
@@ -105,7 +106,7 @@ def EditItem(Data):
     except:
         return "False"
 ```
-##Done Or Undone a task
+##  Done Or Undone a task
 This functions takes the data which it gets as an argument and decodes it since it is in a custom formatted string and then interprets it to modify the list as required and return `True` is successful and `False` If not.
 ```py
 def DoneOrUndone(Data):
@@ -116,7 +117,7 @@ def DoneOrUndone(Data):
     except:
         return "False"
 ```
-##Edit List Name
+##  Edit List Name
 This functions takes the data which it gets as an argument and decodes it since it is in a custom formatted string and then interprets it to modify the list as required and return `True` is successful and `False` If not.
 ```py
 def EditListName(Data):
@@ -134,7 +135,7 @@ def EditListName(Data):
     except:
         return "False"
 ```
-##Delete List
+##  Delete List
 This functions takes the data which it gets as an argument and decodes it since it is in a custom formatted string and then interprets it to modify the list as required and return `True` is successful and `False` If not.
 ```py
 def DeleteList(Data):
@@ -159,7 +160,7 @@ def DeleteList(Data):
     except:
         return "False"
 ```
-##Add List
+##  Add List
 This functions takes the data which it gets as an argument and decodes it since it is in a custom formatted string and then interprets it to modify the list as required and return `True` is successful and `False` If not.
 ```py
 def AddList(Data):
@@ -176,7 +177,7 @@ def AddList(Data):
         return "False"
 ```
 # Other Functions:
-##Print List to terminal as table
+##  Print List to terminal as table
 This functions prints the List to terminal as table so that we can take down the way the list looks at any one point.
 ```py
 def DispToDoDataFrame():
@@ -205,7 +206,7 @@ def DestroyToDoDBFrame(CurrentDir):
 ```
 ## Shutdown app
 This functions is evoked when the app is required to shutdown.
-1. it [closes dataframe](/Internal-App-DOCS/App-Structure/App-Working-Explanation/ToDoData.py#close-todoframe), if the app is in operation
+1. it [closes dataframe](), if the app is in operation
 2. it also erases `Temp.db`.
 ```py
 def Shutdown(CurrentDir):
@@ -219,10 +220,9 @@ def Shutdown(CurrentDir):
     return "Cleared Trash."
 ```
 ## Write data to Temp.db
-This function is called when the app needs to export the data file, before which it writes all changes to the list to the data file using the [ExecuteCommandOnToDoDB](/Internal-App-DOCS/App-Structure/App-Working-Explanation/ToDoData.py) function (Which is imported directly into `ToDoData.py` from `SQLiteDBMS.py`).
+This function is called when the app needs to export the data file, before which it writes all changes to the list to the data file using the [ExecuteCommandOnToDoDB]() function (Which is imported directly into `ToDoData.py` from `SQLiteDBMS.py`).
 ```py
 def WriteToTempDB():
-    #sqldba.dbCursor.execute("INSERT INTO TODO VALUES(1, '{Task}', {Listno})".format(Task = TaskName,Listno = Listno))
     ToDoData.ExecuteCommandOnToDoDB('DROP TABLE TODO')
     ToDoData.ExecuteCommandOnToDoDB('''CREATE TABLE TODO (ID INT PRIMARY KEY NOT NULL,
     TASK TEXT NOT NULL, DONE INT NOT NULL, LISTNO INT NOT NULL);''')

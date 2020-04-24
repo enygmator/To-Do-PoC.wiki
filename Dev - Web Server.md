@@ -1,32 +1,45 @@
->DOCS FOR THE CODE IN THIS PAGE ARE AT: https://docs.python.org/3/library/http.server.html
-### These lines are for debugging:
-If the app is debugged using staring from `WebServer.py`, then we need the import to be direct (`import MasterControl`), but when `init.py` imports `WebServer.py`, the import must be relative, i.e. like `from . import MasterControl`
+# Web server Implementation
+>refer [Python Web Server DOCS](https://docs.python.org/3/library/http.server.html)
+### In concise:
+1. `http.server` (python module or class which is imported):  
+This module defines classes for implementing HTTP servers (Web servers).
+2. Classes in http.server:
+    - class `http.server.HTTPServer(server_address, RequestHandlerClass)` : implements the server i.e. its a server instance
+    - class `http.server.BaseHTTPRequestHandler(request, client_address, server)`:
+This class is used to handle the HTTP requests that arrive at the server. By itself, it cannot respond to any actual HTTP requests; it must be inherited to handle each request method (e.g. `GET` or `POST`). `BaseHTTPRequestHandler` provides a number of class and instance variables, and methods for use by child class. 
+For more info about the implementables (variables and functions) of this abstract class, go [HERE](https://docs.python.org/3/library/http.server.html#http.server.BaseHTTPRequestHandler)
+> this is the class that we inherit as part of Our custom `WebServer` class and then implement the `GET` and `POST` functions using custom funcs (`do_GET()` and `do_POST()`)
+
+# Code Explanation - WebServer.py
+
+### These lines are for debugging / production environment switching:
 ```python
 if __name__ == "__main__":    
     import MasterControl
 else:
     from . import MasterControl
 ```
-### These are import statements:
+If the app is debugged using staring from `WebServer.py`, then we need the import to be direct (`import MasterControl`), but when `init.py` imports `WebServer.py`, the import must be relative, i.e. like `from . import MasterControl`
+
+### Imported packages:
 ```python
 from sys import exit as ExitProgram
 from http.server import *
 import os
 from pathlib import Path
 ```
-### These are variables which have been declared globally:
+### Global variables:
 ```python
 httpd = None
 PORT = 8182
 CurrentDir = Path(os.path.dirname(__file__))
 ```
 # This marks the beginning of the web server class:
+```py
+class WebServer(BaseHTTPRequestHandler):
+```
 This is where all handling of requests to do work will be executed, that is, within an instance of this class, which is [THIS](#this-is-the-start-function%2C-which-creates-an-instance-of-the-web-server-and-runs-it%3A)
 It must be noted that this class is a handler class, which derives (inherits) from the `BaseHTTPRequestHandler` class and implements the predefined `do_GET` and `do_POST` functions as per our requirement, and IT ITSELF BECOMES A HANDLER CLASS. (which handles requests!)
-```python
-class WebServer(BaseHTTPRequestHandler):
-    #This class inherits the BaseHTTPRequestHandler class to implement custom code for web page requests
-```
 ### This is do_GET:
 All get requests made by the web page go through here:
 ```python
@@ -126,11 +139,12 @@ by default it is "Ignore this message!".
         if self.path.endswith("Temp.db"):
             #goes to MasterControl
 ```
-In `MasterControl.py`, for
-a. [NewToDoDataBase - we go here](/Internal-App-DOCS/App-Structure/App-Working-Explanation/MasterControl.py#creates-new-database)
-b. [Temp.db - we go here](/Internal-App-DOCS/App-Structure/App-Working-Explanation/MasterControl.py#import-database)
+In `MasterControl.py`, for  
+- NewToDoDataBase - we go [here]()  
+- Temp.db - we go [here]()
 
-after the functions are executed and returned, the request is sent back to browser
+after the functions are executed and returned, the request response is sent back to browser
+
 5. Each of these `if` statements are used for LIST and TASK manipulation, by getting the manipulation data from the server and then passing it on to [MasterControl.py](/Internal-App-DOCS/App-Structure/App-Working-Explanation/MasterControl.py):
 example:
 ```py
@@ -140,7 +154,7 @@ example:
             responseText = MasterControl.EditItem(Data)
 ```
 ### List manipulation via do_POST
-6.The `if` statements have been showed only for one example, the rest of the statements call the given links in `MasterControl.py`:
+6. The `if` statements have been showed only for one example, the rest of the statements call the given links in `MasterControl.py`:
 a. [Edit task](/Internal-App-DOCS/App-Structure/App-Working-Explanation/MasterControl.py#edit-task-name)
 b. [Delete task](/Internal-App-DOCS/App-Structure/App-Working-Explanation/MasterControl.py#delete-task)
 c. [Done or undone task](/Internal-App-DOCS/App-Structure/App-Working-Explanation/MasterControl.py#done-or-undone-a-task)
@@ -165,7 +179,6 @@ g. [Add List](/Internal-App-DOCS/App-Structure/App-Working-Explanation/MasterCon
 ```
 7. `self.send_response(200)` makes sure code is successfully read and sent,
 `self.end_headers()` end the request response headers and `self.wfile.write(bytes(responseText,'utf-8'))` send the response to the server by writing it to the `wfile` which is built into the web server class handler.
-> for `ExitProgram()` go [Here](#these-are-import-statements%3A)
 
 ## This is the Start function, which creates an instance of the web server and runs it:
 1. Here, we make a server and pass `webserver` class to it as the handler class, since it handles the custom code we wrote
@@ -175,12 +188,12 @@ def Start():
     httpd = HTTPServer(('localhost', PORT), WebServer)
 ```
 1. here `httpd.serve_forever()` runs the server and `httpd.socket.close()` shuts it down.
-We try to serve forever, and if a keyboard interrupt is received it shuts down and returns to [init.py](/Internal-App-DOCS/App-Structure/App-Working-Explanation#4.-the-app-stops%3A)
+We try to serve forever, and if a keyboard interrupt is received it shuts down and returns to `init.py`
 ```python
     try:
         httpd.serve_forever()
 ```
-From here the function moves to answering requests [HERE](#this-marks-the-beginning-of-the-web-server-class%3A)
+From here the function moves to answering requests [HERE]()
 ```python
     except (KeyboardInterrupt,SystemExit): #this is the ctrl + C interrupt
     	print(MasterControl.Shutdown(CurrentDir))
