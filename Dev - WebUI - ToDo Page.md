@@ -107,7 +107,7 @@ function DispAbout()
     alert(str);
 }
 ```
-##Refresh function
+## Refresh function
 This command gets the list data from server ([Here](Dev---Web-Server#handles-sending-back-todo-list-for-display)) and then manipulates it to print it to the display. **Remember, the data comes in as a formatted string and has to be "string decoded" to get the relevant data.**. this function creates list items programmatically in HTML and CSS using JS and makes requests using Ajax(ignore the ajax part, since one need not know about it as, we are using only `XMLHttpRequest` part of AJAX). 
 It ALSO activates the list selection changed function which displays the tasks of the list selected to the screen in the web page ([Here](#list-selection-changed))
 ```js
@@ -348,7 +348,7 @@ function TaskCheckOrUncheck(checkbox)
     }
 }
 ```
-#Other Commands
+# Other Commands
 ### Export ToDoDB
 This command sends a GET request to Export ToDoDB the server ([Here](Dev---Web-Server#this-part-handles-export-file-requests)), causing the server to make all the changes in the list to the database and then pass it back for exporting.
 It gets the file as raw bytes, which are converted to a `blob` data type which is then given to the user to store it on his/her machine.
@@ -386,7 +386,7 @@ function ExportToDoDB()
     request.send();
 }
 ```
-#Destroy ToDoDBFrame
+## Destroy ToDoDBFrame
 This command sends a POST request to destroy the database to the server ([Here](Dev---Web-Server#list-manipulation-via-do_post)) and if that was successful it takes the user to the database creation page, or if it was not it shuts down the app.
 ```js
 function DestroyToDoDBFrame()
@@ -415,7 +415,7 @@ function DestroyToDoDBFrame()
     http.send();
 }
 ```
-#Shutdown Server
+## Shutdown Server
 This command sends a POST request to shut down the server ([Here](Dev---Web-Server#list-manipulation-via-do_post))
 ```js
 function ShutDownServer()
