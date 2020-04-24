@@ -56,7 +56,7 @@ This project has been open-sourced on github with the Apache License, Version 2.
 # Contributions
 This project has no intention of being developed. But, developers are free to use this code for their own purposes according to the license.
 
-If you want to contribute, then you can open a PR (though I don't know why you would do that) and I will gladly look into it.
+If you want to contribute, then you can open a PR and I will gladly look into it.
 
 Feel free to contact the developers!
 

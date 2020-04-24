@@ -11,8 +11,8 @@ TF = None
 This is the class which contains the list which will be worked on while the app is running:
 The initiation function gets the data from the TABLE in the Database from the databse connection and read it into the list of it is of the right version type, otherwise it returns an error.
 It contacts `SQLiteDB.py`, and calls functions like:
-1. [ExecuteCommandOnToDoDB]()
-2. [InitToDoDB]()
+1. [ExecuteCommandOnToDoDB](../Dev---SQLite-DBMS#execute-db-commands)
+2. [InitToDoDB](../Dev---SQLite-DBMS#database-is-read-and-put-into-python-readable-format)
 ```py
 class TodoFrame:
     '''Implements the todo frame'''

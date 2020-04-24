@@ -140,8 +140,8 @@ by default it is "Ignore this message!".
             #goes to MasterControl
 ```
 In `MasterControl.py`, for  
-- NewToDoDataBase - we go [here]()  
-- Temp.db - we go [here]()
+- NewToDoDataBase - we go [here](../Dev---MasterControl.py#creates-new-database)  
+- Temp.db - we go [here](../Dev---MasterControl.py#import-database)
 
 after the functions are executed and returned, the request response is sent back to browser
 
@@ -193,7 +193,7 @@ We try to serve forever, and if a keyboard interrupt is received it shuts down a
     try:
         httpd.serve_forever()
 ```
-From here the function moves to answering requests [HERE]()
+From here the function moves to answering requests [HERE](#this-marks-the-beginning-of-the-web-server-class)
 ```python
     except (KeyboardInterrupt,SystemExit): #this is the ctrl + C interrupt
     	print(MasterControl.Shutdown(CurrentDir))

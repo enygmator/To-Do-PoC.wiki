@@ -206,7 +206,7 @@ def DestroyToDoDBFrame(CurrentDir):
 ```
 ## Shutdown app
 This functions is evoked when the app is required to shutdown.
-1. it [closes dataframe](), if the app is in operation
+1. it [closes dataframe](../Dev---ToDoData.py#close-todoframe), if the app is in operation
 2. it also erases `Temp.db`.
 ```py
 def Shutdown(CurrentDir):
@@ -220,7 +220,7 @@ def Shutdown(CurrentDir):
     return "Cleared Trash."
 ```
 ## Write data to Temp.db
-This function is called when the app needs to export the data file, before which it writes all changes to the list to the data file using the [ExecuteCommandOnToDoDB]() function (Which is imported directly into `ToDoData.py` from `SQLiteDBMS.py`).
+This function is called when the app needs to export the data file, before which it writes all changes to the list to the data file using the [ExecuteCommandOnToDoDB](../Dev---SQLite-DBMS#execute-db-commands) function (Which is imported directly into `ToDoData.py` from `SQLiteDBMS.py`).
 ```py
 def WriteToTempDB():
     ToDoData.ExecuteCommandOnToDoDB('DROP TABLE TODO')
