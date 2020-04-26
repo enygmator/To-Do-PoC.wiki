@@ -21,3 +21,19 @@ Since this is a local Package this is how we install the `todopoc Package`:
 
 [This link](https://packaging.python.org/tutorials/packaging-projects/) has details regarding various methods and more detail, for reference.
 
+For building a package for distribution, you need to run `release.ps1` or `release.sh` and choose the appropriate options.
+To, publish to a PyPI account/project, you must have your username and password at hand.
+
+> The same version number of a package can't be published twice, not even if you delete the older package.
+
+Each time you generate a package, you must increment the version number, in order to publish it.  
+The binaries are produced inside the `dist` folder in the parent folder of the main package.
+
+> Also, You can't have multiple packages of the same module (todopoc) and the same version installed at the same time (like, one for development and the other for general use). They HAVE to be different versions.
+
+### Making the package
+1. To make the package we need setuptools, wheel, and twine which can be obtained by running `pip3 install setuptools wheel twine` and make sure they are up-to-date.  
+2. Running `python setup.py sdist bdist_wheel` creates the binaries.  
+3. And you can upload them to your PyPI account by running `twine upload dist/*`
+
+The Contents of `MAINFEST.in` make sure that all the files are included. Otherwise, only `__init__.py` will be in the package. All package data is specified in the `setup.py`, including metadata for online searches for your package.
